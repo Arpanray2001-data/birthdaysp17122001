@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170f2d">
+  <title>For Tithi ✨</title>
+
+  <style>
+    :root {
+      --bg: #120b25;
+      --lav: #d9b8ff;
+      --pink: #ffb8e1;
+      --white: #fff7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 20% 15%, #50306f 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 55%, #40245e 0%, transparent 38%),
+        linear-gradient(145deg, #10091f, #21113b 55%, #10091f);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+
+    .stars, .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: .7;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .15; transform: scale(.7); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: #ffb8e1;
+      opacity: 0;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      10% { opacity: .55; }
+      90% { opacity: .4; }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(900px, 92%);
+      margin: auto;
+      padding: 38px 0 70px;
+    }
+
+    .screen {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--lav);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font: 12px Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 82px);
+      line-height: 1.03;
+      margin: 18px 0;
+      font-weight: normal;
+      text-shadow: 0 0 28px #d5a5ff55;
+    }
+
+    h2 {
+      font-size: clamp(30px, 6vw, 48px);
+      font-weight: normal;
+      margin: 10px 0 20px;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 18px;
+      color: #f1e6fa;
+    }
+
+    .muted {
+      color: #cbb9da;
+      font: 14px Arial, sans-serif;
+    }
+
+    .glass {
+      width: min(490px, 100%);
+      padding: 30px 24px;
+      border: 1px solid #e8caff45;
+      border-radius: 25px;
+      background: #ffffff0c;
+      box-shadow: 0 20px 70px #08031270;
+      backdrop-filter: blur(10px);
+    }
+
+    .lock-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: 1px solid #d9b8ff70;
+      color: white;
+      background: #160d29;
+      outline: none;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px #ffb8e122;
+    }
+
+    .btn {
+      border: 0;
+      padding: 14px 25px;
+      border-radius: 999px;
+      color: #29143b;
+      background: linear-gradient(100deg, #e7c5ff, #ffb8e1);
+      cursor: pointer;
+      box-shadow: 0 8px 28px #e5aaff30;
+      transition: transform .2s, filter .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .error {
+      color: #ffb8d0;
+      min-height: 22px;
+      font: 13px Arial, sans-serif;
+    }
+
+    #surprise {
+      display: none;
+      animation: appear 1.2s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+      margin: 28px auto;
+    }
+
+    .letter {
+      text-align: left;
+      padding: clamp(22px, 5vw, 42px);
+      border-radius: 22px;
+      border: 1px solid #e8caff45;
+      background: #ffffff0c;
+      line-height: 2;
+      font-size: 18px;
+    }
+
+    .letter p { margin: 0 0 17px; }
+
+    .signature {
+      text-align: right;
+      color: var(--pink);
+      font-style: italic;
+      font-size: 22px;
+    }
+
+    /* PHOTO GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin: 28px 0;
+    }
+
+    .photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #54376d, #24143b);
+      border: 1px solid #e8caff55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ead8f8;
+      font: 13px Arial, sans-serif;
+      padding: 0;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cake {
+      font-size: 72px;
+      filter: drop-shadow(0 0 18px #ffb8e177);
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      50% { transform: translateY(-9px); }
+    }
+
+    .footer {
+      text-align: center;
+      color: #cbb9da;
+      font: 12px Arial, sans-serif;
+      margin-top: 50px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      main { padding-top: 20px; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery .photo:last-child { display: none; }
+      .letter { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <main>
+
+    <!-- PASSWORD SCREEN -->
+
+    <section class="screen" id="gate">
+
+      <div class="eyebrow">A little universe made just for you</div>
+
+      <h1>For Tithi <span style="color:#ffb8e1">♡</span></h1>
+
+      <p>
+        Someone has a very special surprise waiting for you.<br>
+        But first, a tiny secret…
+      </p>
+
+      <div class="glass">
+
+        <div class="lock-icon">🔐</div>
+
+        <h2 style="font-size:27px">Unlock your surprise</h2>
+
+        <p class="muted">
+          Enter the secret password to open your birthday wish.
+        </p>
+
+        <form id="unlockForm">
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Your secret password"
+            autocomplete="off"
+            aria-label="Secret password"
+          >
+
+          <button class="btn" type="submit">
+            Open my surprise ✨
+          </button>
+
+        </form>
+
+        <div class="error" id="error" role="status"></div>
+
+      </div>
+
+      <div class="muted" style="margin-top:24px">
+        A wish wrapped in stardust, with love.
+      </div>
+
+    </section>
+
+
+    <!-- BIRTHDAY SURPRISE -->
+
+    <section id="surprise">
+
+      <div class="screen" style="min-height:85vh">
+
+        <div class="eyebrow">
+          Today, the universe celebrates you
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <h1>
+          Happy Birthday,<br>
+          <span style="color:#ffb8e1">Arpita!</span>
+        </h1>
+
+        <p>
+          My Tithi, my favourite person,
+          my beautiful reason to smile. ❤️
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="muted">
+          Keep scrolling… I have a little more to tell you.
+        </p>
+
+        <div style="font-size:25px;margin-top:18px">↓</div>
+
+      </div>
+
+
+      <!-- PHOTO GALLERY -->
+
+      <div style="padding:15px 0 45px;text-align:center">
+
+        <div class="eyebrow">
+          Our little collection of moments
+        </div>
+
+        <h2>Some memories, forever ✨</h2>
+
+        <p class="muted">
+          Our favourite moments together.
+        </p>
+
+        <div class="gallery">
+
+          <div class="photo">
+            <img
+              src="./assets/memory1.jpg"
+              alt="A favourite memory with Tithi"
+              onerror="this.parentElement.innerHTML='Photo 1 could not load'">
+          </div>
+
+          <div class="photo">
+            <img
+              src="./assets/memory2.jpg"
+              alt="Another favourite memory"
+              onerror="this.parentElement.innerHTML='Photo 2 could not load'">
+          </div>
+
+          <div class="photo">
+            <img
+              src="./assets/memory3.jpg"
+              alt="One more lovely memory"
+              onerror="this.parentElement.innerHTML='Photo 3 could not load'">
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LOVE LETTER -->
+
+      <div style="padding:30px 0 60px">
+
+        <div class="eyebrow" style="text-align:center">
+          A letter from my heart
+        </div>
+
+        <h2 style="text-align:center">To my Tithi 💌</h2>
+
+        <div class="letter">
+
+          <p>My dearest Arpita,</p>
+
+          <p>Happy Birthday, Tithi. ❤️</p>
+
+          <p>
+            I wish I could pause time today, just to remind you how special
+            you are to me. You bring a kind of happiness into my life that
+            words can never fully explain. Even the simplest moments feel
+            beautiful when they have you in them.
+          </p>
+
+          <p>
+            On your birthday, I hope you see yourself the way I see you:
+            precious, wonderful, and deserving of every bit of love and
+            happiness this world has to offer. May this new year of your
+            life bring you endless smiles, peaceful days, exciting dreams,
+            and everything your heart quietly wishes for.
+          </p>
+
+          <p>
+            Thank you for being you, for the memories we've made, and for
+            all the little moments that mean so much to me. No matter how
+            many birthdays come and go, I will always be cheering for you
+            and wishing the very best for you.
+          </p>
+
+          <p>
+            Keep smiling, keep shining, and never forget how loved you are.
+            Today is your day, my love. 🌙
+          </p>
+
+          <p class="signature">
+            With all my love,<br>
+            Your person Arpan ❤️
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- FINAL MESSAGE -->
+
+      <div class="screen" style="min-height:65vh">
+
+        <div style="font-size:48px">🌙 ✨ 💜</div>
+
+        <h2>One last thing, Tithi…</h2>
+
+        <p>
+          Out of all the stars in the sky,<br>
+          I'm grateful our paths crossed.
+        </p>
+
+        <h1 style="font-size:clamp(38px,8vw,65px);color:#ffb8e1">
+          You are my favourite<br>
+          kind of magic.
+        </h1>
+
+        <p>Happy Birthday once again, Arpita. 💗</p>
+
+        <button class="btn" id="again">
+          Read my wish again ↻
+        </button>
+
+      </div>
+
+    </section>
+
+    <div class="footer">
+      Made with love, just for Tithi · 17 December 💜
+    </div>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Birthday password
+    const SECRET_PASSWORD = "tithi1712";
+
+
+    // STAR ANIMATION
+
+    const stars = document.getElementById("stars");
+
+    for (let i = 0; i < 95; i++) {
+
+      const s = document.createElement("span");
+
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = Math.random() * 4 + "s";
+      s.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+      stars.appendChild(s);
+
+    }
+
+
+    // FLOATING HEART ANIMATION
+
+    const hearts = document.getElementById("hearts");
+
+    for (let i = 0; i < 12; i++) {
+
+      const h = document.createElement("span");
+
+      h.className = "heart";
+      h.textContent = ["♡", "♥", "✧"][i % 3];
+      h.style.left = Math.random() * 100 + "%";
+      h.style.animationDelay = Math.random() * 10 + "s";
+      h.style.animationDuration = (8 + Math.random() * 7) + "s";
+      h.style.fontSize = (14 + Math.random() * 18) + "px";
+
+      hearts.appendChild(h);
+
+    }
+
+
+    // PASSWORD UNLOCK
+
+    document.getElementById("unlockForm").addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      const entered = document.getElementById("password").value;
+
+      if (entered === SECRET_PASSWORD) {
+
+        document.getElementById("gate").classList.add("hidden");
+
+        document.getElementById("surprise").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+      } else {
+
+        document.getElementById("error").textContent =
+          "Not quite, sweetheart. Try the secret password again. 💜";
+
+      }
+
+    });
+
+
+    // READ AGAIN BUTTON
+
+    document.getElementById("again").addEventListener("click", function() {
+
+      document.getElementById("surprise").style.display = "none";
+
+      document.getElementById("gate").classList.remove("hidden");
+
+      document.getElementById("password").value = "";
+
+      document.getElementById("error").textContent = "";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+    });
+
+  </script>
+
+</body>
+</html>
